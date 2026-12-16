@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://alltime-high.com/sitemap.xml
