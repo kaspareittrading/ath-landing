@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Aktien nach eigenen Regeln automatisch handeln mit Interactive Brokers, ohne zu programmieren | All Time High</title>
+<meta name="description" content="Aktien nach deinen eigenen Regeln über dein Konto bei Interactive Brokers handeln, ohne selbst zu programmieren: Was du brauchst, welche Wege es gibt und wo die Unterschiede liegen.">
+<link rel="canonical" href="https://alltime-high.com/blog/aktien-automatisch-interactive-brokers/">
+<meta property="og:type" content="article"><meta property="og:title" content="Aktien nach eigenen Regeln automatisch handeln mit Interactive Brokers, ohne zu programmieren | All Time High"><meta property="og:url" content="https://alltime-high.com/blog/aktien-automatisch-interactive-brokers/">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="stylesheet" href="/schrift/schrift.css">
+<style>:root{--bg:#0a0f10;--ink:#e7eced;--muted:#d6dddf;--dim:#b1bbbd;--gold:#D8AE5E;--gold-hell:#f0cf8e;--line:rgba(255,255,255,.08);--goldline:rgba(216,174,94,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.7;background-image:radial-gradient(ellipse at 50% 0%,rgba(216,174,94,.14),transparent 55%);background-repeat:no-repeat}
+a{color:var(--gold-hell)}
+.kopf{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kopf a.logo{display:flex;align-items:center;gap:11px;font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.kopf img{width:28px;height:28px;border-radius:7px}
+.kopf .zur{font-size:14px;color:var(--gold-hell)}
+main{max-width:780px;margin:0 auto;padding:30px 24px 70px}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 22px}
+h1 span{color:var(--gold)}
+h2{font-weight:400;font-size:clamp(23px,3.6vw,30px);line-height:1.25;margin:50px 0 14px;color:var(--ink)}
+h3{font-size:17px;font-weight:600;margin:22px 0 6px;color:var(--gold-hell)}
+p{color:var(--muted);margin-top:14px;font-size:17px}
+.einstieg{font-size:19px;color:var(--ink);border-left:2px solid var(--gold);padding-left:18px;margin-top:20px}
+ul{margin:14px 0 0 22px;color:var(--muted);font-size:17px}
+li{margin-top:8px}
+b{color:var(--ink);font-weight:600}
+.tabelle{margin-top:20px;overflow-x:auto;border:1px solid var(--goldline);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+th{color:var(--gold-hell);font-weight:600;background:rgba(216,174,94,.07)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.stand{font-size:14px;color:var(--dim);margin-top:10px}
+.kasten{margin-top:30px;border:1px solid var(--goldline);border-radius:18px;padding:26px 26px 28px;background:linear-gradient(165deg,rgba(216,174,94,.10),rgba(255,255,255,.015) 60%)}
+.kasten h2{margin-top:0}
+.knopf{display:inline-block;margin-top:18px;padding:13px 26px;border-radius:10px;background:var(--gold);color:#1a1205;font-weight:700;text-decoration:none}
+.hinweis{margin-top:34px;font-size:14.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px}
+.hinweis p{font-size:14.5px;color:var(--dim);margin-top:10px}
+.fuss{text-align:center;padding:26px 24px 40px;font-size:13px;color:var(--dim)}
+.fuss a{color:var(--dim)}
+.liste-art{margin-top:26px;display:grid;gap:18px}.liste-art a{display:block;text-decoration:none;border:1px solid var(--goldline);border-radius:16px;padding:22px 24px;background:linear-gradient(165deg,rgba(216,174,94,.08),rgba(255,255,255,.012) 60%)}.liste-art a:hover{border-color:var(--gold)}.liste-art h2{margin:0 0 6px;font-size:22px}.liste-art p{margin-top:6px;font-size:16px}.liste-art .meta{font-size:13px;color:var(--dim);margin-top:10px}
+ol{margin:14px 0 0 24px;color:var(--muted);font-size:17px}
+</style>
+</head>
+<body>
+<div class="kopf"><a class="logo" href="/"><img src="/apple-touch-icon.png" alt="">Kaspareit Trading</a><span><a class="zur" href="/blog/">Blog</a> &nbsp;&nbsp; <a class="zur" href="/">Zu All Time High</a></span></div>
+<main>
+<article>
+<div class="kicker">Blog</div>
+<h1>Aktien nach eigenen Regeln automatisch handeln mit Interactive Brokers, <span>ohne zu programmieren</span></h1>
+<p class="stand">Diese Seite ist von der Kaspareit-Trading LLC. Wir verkaufen All Time High, eine eigene Software für diesen Zweck.</p>
+<p class="einstieg">Du kannst Aktien über ein eigenes Konto bei Interactive Brokers nach festen Regeln handeln, ohne selbst zu programmieren. Dafür brauchst du eine Software, die deine Regeln prüft und die Orders an dein Konto übergibt. Welche Aktien du handelst und wie viel Risiko du eingehst, entscheidest du selbst.</p>
+
+<h2>Was dafür nötig ist</h2>
+<p>Unabhängig vom Anbieter besteht der Weg immer aus denselben Teilen:</p>
+<ul>
+<li><b>Ein eigenes Konto bei Interactive Brokers.</b> Dein Geld bleibt auf deinem eigenen Konto.</li>
+<li><b>Feste Regeln.</b> Wann wird gekauft, wann verkauft, wie groß ist eine Position, wo liegt der Stop?</li>
+<li><b>Eine Software, die die Regeln prüft und Orders an dein Konto schickt.</b> Das ist der Teil, den du nicht selbst programmieren willst.</li>
+<li><b>Einen Rechner oder Server, der zu den Handelszeiten läuft.</b> Je nach Software auch dauerhaft, je nach Anbieter bei dir oder beim Anbieter.</li>
+</ul>
+<p>Programmieren ist dafür nicht zwingend nötig. Die Anbieter lösen es unterschiedlich: Regeln per Klick, eine eigene Programmiersprache oder Signale aus einem Chartprogramm.</p>
+
+<h2>Welche Wege es gibt</h2>
+<p>Zwei Beispiele für Anbieter, die auf ihren eigenen Seiten eine Anbindung an Interactive Brokers nennen. Die Auswahl ist nicht vollständig. Die folgende Übersicht gibt wieder, was die Anbieter selbst schreiben (Stand der Seiten: 16.12.2026). Sie ist keine Bewertung und keine Empfehlung. Preise, Funktionen und Bedingungen ändern sich, bitte prüfe sie vor einer Entscheidung auf den Seiten der Anbieter.</p>
+<div class="tabelle"><table>
+<tr><th></th><th>ProRealTime</th><th>TradersPost</th></tr>
+<tr><td>So legst du Regeln fest</td><td>Entweder in wenigen Klicks („vereinfachte Erstellung“) oder programmiert mit der Sprache ProBuilder</td><td>Die Kauf- und Verkaufssignale kommen von außen per Webhook, etwa aus TradingView. Stop, Gewinnziel und Positionsgröße lassen sich laut Anbieter in TradersPost einstellen</td></tr>
+<tr><td>Aktien über Interactive Brokers</td><td>Ja, genannt werden europäische und US-Aktien</td><td>Ja, die Anbindung sendet laut Seite nur Aktien</td></tr>
+<tr><td>Screener</td><td>Ja, eingebaut (ProScreener)</td><td>Auf den geprüften Seiten nicht gefunden</td></tr>
+<tr><td>Backtest</td><td>Ja, eingebaut</td><td>Nein, der Backtest läuft im Chartprogramm, das die Signale liefert</td></tr>
+<tr><td>Wo läuft die Ausführung?</td><td>Laut Anbieter serverseitig, auch bei geschlossener Plattform</td><td>Bei TradersPost, Anbindung per Anmeldung bei Interactive Brokers; die Seite nennt den Status „allgemein verfügbar, noch Beta“</td></tr>
+<tr><td>Kosten</td><td>Kostenlose Grundversion und kostenpflichtige Stufen mit Monatspreis. Welche Stufe Backtest und automatischen Handel enthält und wann sie günstiger oder kostenlos ist, steht auf der Seite des Anbieters</td><td>Monatsabo, Stufen auf der Seite des Anbieters, 7 Tage kostenlos im Papierhandel</td></tr>
+</table></div>
+<p class="stand">Quellen, alle abgerufen am 16.12.2026: prorealtime.com (/en/, /en/auto-trading, /en/interactive-brokers, /en/our-offers, /en/help-manual/run-a-market-scan), traderspost.io (Startseite, /pricing, /connections/ibkr). Zusätzlich kommen bei allen Wegen Gebühren von Interactive Brokers dazu.</p>
+<p>Daraus folgt vor allem eines: Es kommt darauf an, <b>wo deine Regeln herkommen</b>. Wer bereits Strategien in einem Chartprogramm baut, braucht eine Brücke zum Broker. Wer die Regeln erst finden und prüfen will, braucht zusätzlich einen Screener und einen Backtester, entweder eingebaut oder als eigenes Programm.</p>
+
+<h2>Und All Time High?</h2>
+<p>All Time High ist eine Windows-App für Aktien, die diese Teile an einem Ort zusammenführt: ein Screener, der Aktien nach deinen Kriterien findet, ein Backtester, der deine Regeln auf vergangenen Kursdaten prüft, und Bots, die über dein Konto bei Interactive Brokers handeln, wenn du das willst. Du schreibst dafür keinen Code, du stellst Regeln ein.</p>
+<h3>Was du dafür brauchst</h3>
+<ul>
+<li>Einen Windows-PC oder Windows-Server. Für den Live-Handel muss der Rechner während der Handelszeiten laufen.</li>
+<li>Für den Live-Handel ein Konto bei Interactive Brokers (derzeit angebunden) und das kostenlose IB Gateway von Interactive Brokers. Für den Handel mit Echtgeld ein Marktdaten-Abo bei Interactive Brokers für jede Börse, an der du handeln willst. Das buchst du direkt dort, es kostet extra.</li>
+<li>Zum Üben gibt es das kostenlose Paper-Konto von Interactive Brokers. Voraussetzung ist ein eröffnetes Konto dort, nach Angaben von Interactive Brokers teils auch eine erste Einzahlung.</li>
+<li>Screener und Backtester laufen auch ohne Broker-Konto.</li>
+</ul>
+<h3>Wie der Handel abläuft</h3>
+<p>Die Aktien und Regeln wählst du selbst. Innerhalb deines Plans kauft, kauft nach und verkauft der Bot dann automatisch nach deinen Einstellungen. Jede Position bekommt eine Stop-Order direkt bei Interactive Brokers, sofern du einen Stop eingestellt hast. Sie löst während der regulären Handelszeit aus, bei Kurslücken können Verluste größer ausfallen. Mehr dazu unter <a href="/technik/">Technik und Live-Handel</a>.</p>
+<h3>Wie genau ist der Backtest?</h3>
+<p>Der Backtest rechnet mit denselben Kauf- und Verkaufsregeln wie der Bot. Gebühren und Slippage sind ab Werk eingerechnet, per Schalter kannst du beides abstellen. Backtests gehen derzeit für US-Aktien ab 2009, deutsche Titel folgen später. Live-Ergebnisse weichen vom Backtest ab, etwa durch Ausführung, Kurslücken, Gebühren und Wechselkurse.</p>
+
+<div class="kasten">
+<h2>All Time High ansehen</h2>
+<p>Screener, Backtester und Bots in einer Windows-App für Aktien.</p>
+<a class="knopf" href="/#preis">Zu Preis und Details</a>
+</div>
+
+<h2>Häufige Fragen</h2>
+<h3>Muss ich programmieren können?</h3>
+<p>Nein. Bei All Time High stellst du Regeln ein. Andere Anbieter lösen das mit Klicks oder mit Signalen aus einem Chartprogramm, manche bieten zusätzlich eine Programmiersprache an.</p>
+<h3>Wer entscheidet, was gehandelt wird?</h3>
+<p>Du. Die Aktien und Regeln wählst du selbst. Innerhalb deines Plans kauft, kauft nach und verkauft der Bot dann automatisch nach deinen Einstellungen. Dein Geld bleibt auf deinem eigenen Konto. Die Kaspareit-Trading LLC erbringt keine Anlageberatung, keine Anlagevermittlung und keine Vermögensverwaltung.</p>
+<h3>Läuft das alles von selbst?</h3>
+<p>Nur im Rahmen deiner Einstellungen und solange Rechner, Internetverbindung und Gateway laufen. Fällt die Verbindung weg, eröffnet die App keine neuen Positionen. Bestehende Stops bleiben beim Broker aktiv.</p>
+<h3>Kann ich das erst ohne Echtgeld ausprobieren?</h3>
+<p>Ja, mit einem Paper-Konto. Voraussetzung ist ein eröffnetes Konto bei Interactive Brokers, nach dessen Angaben teils auch eine erste Einzahlung. Screener und Backtester brauchen kein Broker-Konto.</p>
+
+<div class="hinweis">
+<p><b>Risikohinweis:</b> Der Handel mit Aktien ist mit erheblichen Risiken verbunden und kann bis zum Totalverlust des eingesetzten Kapitals führen. Backtests und vergangene Ergebnisse sind kein verlässlicher Hinweis auf künftige Ergebnisse. Keine Anlageberatung, keine Empfehlung zu einzelnen Aktien.</p>
+<p>All Time High ist ein Produkt der Kaspareit-Trading LLC. Die Angaben zu ProRealTime und TradersPost beruhen auf den öffentlichen Seiten der Anbieter (abgerufen am 16.12.2026) und können sich ändern. Alle genannten Namen und Marken gehören ihren Inhabern.</p>
+</div>
+
+</article>
+</main>
+<div class="fuss"><a href="/impressum/">Impressum</a> &nbsp;·&nbsp; <a href="/datenschutz/">Datenschutz</a> &nbsp;·&nbsp; <a href="/agb/">AGB</a> &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></div>
+</body>
+</html>

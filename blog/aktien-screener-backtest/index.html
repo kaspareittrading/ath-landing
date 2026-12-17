@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Aktien-Screener mit Backtest: So prüfst du Filter, bevor du Geld riskierst | All Time High</title>
+<meta name="description" content="Was ein Backtest an einem Aktien-Screener wirklich zeigt und was nicht. Typische Fehler wie Überanpassung erkennen und Regeln sauber prüfen.">
+<link rel="canonical" href="https://alltime-high.com/blog/aktien-screener-backtest/">
+<meta property="og:type" content="article"><meta property="og:title" content="Aktien-Screener mit Backtest: So prüfst du Filter, bevor du Geld riskierst | All Time High"><meta property="og:url" content="https://alltime-high.com/blog/aktien-screener-backtest/">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="stylesheet" href="/schrift/schrift.css">
+<style>:root{--bg:#0a0f10;--ink:#e7eced;--muted:#d6dddf;--dim:#b1bbbd;--gold:#D8AE5E;--gold-hell:#f0cf8e;--line:rgba(255,255,255,.08);--goldline:rgba(216,174,94,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.7;background-image:radial-gradient(ellipse at 50% 0%,rgba(216,174,94,.14),transparent 55%);background-repeat:no-repeat}
+a{color:var(--gold-hell)}
+.kopf{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kopf a.logo{display:flex;align-items:center;gap:11px;font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.kopf img{width:28px;height:28px;border-radius:7px}
+.kopf .zur{font-size:14px;color:var(--gold-hell)}
+main{max-width:780px;margin:0 auto;padding:30px 24px 70px}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 22px}
+h1 span{color:var(--gold)}
+h2{font-weight:400;font-size:clamp(23px,3.6vw,30px);line-height:1.25;margin:50px 0 14px;color:var(--ink)}
+h3{font-size:17px;font-weight:600;margin:22px 0 6px;color:var(--gold-hell)}
+p{color:var(--muted);margin-top:14px;font-size:17px}
+.einstieg{font-size:19px;color:var(--ink);border-left:2px solid var(--gold);padding-left:18px;margin-top:20px}
+ul{margin:14px 0 0 22px;color:var(--muted);font-size:17px}
+li{margin-top:8px}
+b{color:var(--ink);font-weight:600}
+.tabelle{margin-top:20px;overflow-x:auto;border:1px solid var(--goldline);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+th{color:var(--gold-hell);font-weight:600;background:rgba(216,174,94,.07)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.stand{font-size:14px;color:var(--dim);margin-top:10px}
+.kasten{margin-top:30px;border:1px solid var(--goldline);border-radius:18px;padding:26px 26px 28px;background:linear-gradient(165deg,rgba(216,174,94,.10),rgba(255,255,255,.015) 60%)}
+.kasten h2{margin-top:0}
+.knopf{display:inline-block;margin-top:18px;padding:13px 26px;border-radius:10px;background:var(--gold);color:#1a1205;font-weight:700;text-decoration:none}
+.hinweis{margin-top:34px;font-size:14.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px}
+.hinweis p{font-size:14.5px;color:var(--dim);margin-top:10px}
+.fuss{text-align:center;padding:26px 24px 40px;font-size:13px;color:var(--dim)}
+.fuss a{color:var(--dim)}
+.liste-art{margin-top:26px;display:grid;gap:18px}.liste-art a{display:block;text-decoration:none;border:1px solid var(--goldline);border-radius:16px;padding:22px 24px;background:linear-gradient(165deg,rgba(216,174,94,.08),rgba(255,255,255,.012) 60%)}.liste-art a:hover{border-color:var(--gold)}.liste-art h2{margin:0 0 6px;font-size:22px}.liste-art p{margin-top:6px;font-size:16px}.liste-art .meta{font-size:13px;color:var(--dim);margin-top:10px}
+ol{margin:14px 0 0 24px;color:var(--muted);font-size:17px}
+</style>
+</head>
+<body>
+<div class="kopf"><a class="logo" href="/"><img src="/apple-touch-icon.png" alt="">Kaspareit Trading</a><span><a class="zur" href="/blog/">Blog</a> &nbsp;&nbsp; <a class="zur" href="/">Zu All Time High</a></span></div>
+<main>
+<article>
+<div class="kicker">Blog</div>
+<h1>Aktien-Screener mit Backtest: <span>So prüfst du Filter, bevor du Geld riskierst</span></h1>
+<p class="einstieg">Ein Aktien-Screener liefert dir in Sekunden eine Liste von Unternehmen, die heute bestimmte Kriterien erfüllen. Ob sich daraus aber ein tragfähiges Regelwerk für deine Geldanlage ergibt, verrät die Trefferliste nicht. Genau hier setzt ein Backtest an. Er prüft nicht, welche Aktie morgen steigt, sondern wie sich deine klaren Filterregeln in der Vergangenheit verhalten hätten. Ebenso wichtig ist zu wissen, wo die Grenzen dieser Methode liegen.</p>
+<h2>Warum ein Screener allein nichts beweist</h2>
+<p>Ein klassischer Screener ist eine Momentaufnahme. Du gibst Kennzahlen oder Chartbedingungen vor und erhältst eine aktuelle Auswahl an Aktien. Diese Liste zeigt dir, was heute zutrifft. Sie zeigt dir nicht, wie oft solche Filter in früheren Marktphasen zu Verlusten geführt haben oder wie stark ein Depot zwischendurch geschwankt wäre.</p>
+<p>Ohne historischen Test bleibt jeder Filter eine unbewiesene Annahme. Erst ein Backtest macht sichtbar, ob eine Idee in der Vergangenheit überhaupt funktioniert hätte und welche Schwächen in den Regeln stecken. Gleichzeitig gilt eine klare Grenze: Ein guter Backtest ist kein Beweis für künftige Gewinne. Er hilft dir vor allem dabei, offensichtlich schwache oder zu riskante Regeln frühzeitig auszusortieren, bevor du echtes Geld einsetzt.</p>
+<h2>Von der Idee zur Regel</h2>
+<p>Eine gute Filteridee ist noch kein testbares System. Damit ein Backtest aussagekräftige Ergebnisse liefert, musst du deine Gedanken in eindeutige Regeln übersetzen, die keinen Spielraum für Bauchgefühl lassen. Dazu gehören vier feste Bausteine:</p>
+<ol>
+<li><b>Einstieg:</b> Wann genau wird eine Aktie gekauft, die dein Screener findet? Reicht der Schlusskurs eines Tages oder muss zusätzlich ein bestimmter Trend erfüllt sein?</li>
+<li><b>Ausstieg:</b> Nach welcher Regel verlässt du eine Position wieder? Das kann ein festes Gegensignal sein, das Herausfallen aus dem Filter oder ein zeitliches Kriterium.</li>
+<li><b>Positionsgröße:</b> Wie viel Kapital fließt in jede einzelne Aktie? Eine feste Gewichtung je Position verringert die Gefahr, dass ein einzelner Fehlgriff das gesamte Depot dominiert.</li>
+<li><b>Stop:</b> Ab welchem Verlust ziehst du die Reißleine? Ein definierter Stop begrenzt das Risiko einzelner Trades. Bei Kurslücken kann er allerdings erst zu einem schlechteren Kurs greifen.</li>
+</ol>
+<p>Erst wenn diese vier Punkte feststehen, testest du ein echtes Regelwerk und nicht nur eine lose Auswahl von Aktien.</p>
+<h2>Was beim Backtest schiefgehen kann</h2>
+<p>Historische Tests sehen oft besser aus, als es die Realität zulässt. Wer die häufigsten Fehlerquellen kennt, schützt sich vor trügerischen Ergebnissen.</p>
+<p><b>Look-ahead Bias (Vorausschau-Fehler):</b> Dieser Fehler entsteht, wenn im Test Daten genutzt werden, die zum damaligen Kaufzeitpunkt noch gar nicht bekannt waren. Ein typisches Beispiel sind Quartalszahlen, die erst Wochen nach dem Stichtag veröffentlicht wurden, im Test aber rückwirkend zu früh einfließen.</p>
+<p><b>Survivorship Bias (Überlebensirrtum):</b> Enthält eine Datenbank nur Aktien, die heute noch an der Börse gehandelt werden, fehlen alle insolventen oder von der Börse genommenen Unternehmen. Die historischen Ergebnisse wirken dadurch deutlich stabiler und freundlicher, als sie es damals für einen echten Anleger gewesen wären.</p>
+<p><b>Gebühren und Slippage vergessen:</b> In der Praxis kostet jede Order Gebühren. Zudem entsteht Slippage, also die Abweichung zwischen dem erwarteten Kurs und dem tatsächlichen Ausführungskurs, etwa bei dünner Liquidität oder schnellen Marktbewegungen. Ohne diese Kosten werden besonders häufig handelnde Regeln im Rückblick stark beschönigt.</p>
+<p><b>Überanpassung (Overfitting):</b> Wenn du so lange an Parametern, Zeiträumen und Schwellenwerten drehst, bis die historische Kurve makellos aussieht, passt sich die Regel dem Zufallsrauschen der Vergangenheit an. Sobald neue Marktdaten kommen, bricht ein solches Konstrukt häufig ein.</p>
+<p><b>Zu wenige Trades:</b> Liefert ein Filter über viele Jahre nur eine Handvoll Käufe, fehlt die statistische Grundlage. Ein einziger glücklicher Treffer kann das Gesamtbild komplett verzerren.</p>
+<p><b>Glückstreffer bei vielen Varianten:</b> Wer hunderte oder tausende Filterkombinationen nacheinander testet und am Ende nur die beste auswählt, findet fast zwangsläufig eine scheinbar starke Variante durch reinen Zufall. Je mehr Versuche du auf denselben Daten fährst, desto skeptischer solltest du gegenüber dem besten Einzelergebnis sein.</p>
+<h2>Wie man Ergebnisse liest</h2>
+<p>Viele Privatanleger schauen im Backtest zuerst auf die Gesamtrendite. Diese Zahl allein sagt jedoch wenig über die Qualität einer Regel aus. Entscheidend ist das Verhältnis von Ertrag zu Risiko.</p>
+<p>Eine zentrale Kennzahl ist die Rendite je Prozent Rückgang. Sie setzt den jährlichen Ertrag ins Verhältnis zum maximalen zwischenzeitlichen Verlust vom Hoch zum Tief, dem sogenannten Maximum Drawdown. Zwei Regelwerke können am Ende ähnlich abschneiden, doch das eine zwingt dich durch schmerzhafte Einbrüche, während das andere deutlich ruhiger läuft. In der Praxis hältst du eine Regel nur dann durch, wenn du ihre Rückschläge auch emotional verkraftest.</p>
+<p>Prüfe außerdem unterschiedliche Zeiträume und Marktphasen. Wie verhielt sich dein Filter in starken Aufwärtstrends, in zähen Seitwärtsmärkten und in ausgeprägten Krisen? Ein robustes Regelwerk muss nicht in jeder Phase glänzen, sollte aber in schwierigen Zeiten nachvollziehbar und kontrollierbar bleiben.</p>
+<h2>Vom Backtest zur Praxis</h2>
+<p>Selbst ein sauberer Backtest ersetzt nicht den Kontakt mit dem echten Markt. Der Übergang sollte schrittweise erfolgen.</p>
+<p>Starte zunächst auf einem Paper-Konto. Dort wendest du deine Regeln auf laufende Marktdaten an, ohne echtes Geld zu riskieren. So prüfst du in Ruhe, ob deine Abläufe, Signale und Orderprozesse im Alltag funktionieren. Behalte dabei im Kopf, dass auch ein Paper-Konto die Realität nicht vollständig abbildet, da echte Orderausführungen und die eigene Psychologie erst mit realem Kapital spürbar werden.</p>
+<p>Wenn der Ablauf sitzt, beginne mit kleinen Beträgen. Rechne fest damit, dass Live-Ergebnisse vom Backtest abweichen. Marktbedingungen ändern sich, Ausführungen verzögern sich und echte Entscheidungen unter Unsicherheit fühlen sich anders an als eine Simulation am Bildschirm.</p>
+<h2>Kurze Checkliste</h2>
+<p>Bevor du eine Screener-Regel mit echtem Geld umsetzt, prüfe diese Punkte:</p>
+<ol>
+<li>Sind Einstieg, Ausstieg, Positionsgröße und Stop eindeutig und ohne Interpretationsspielraum festgelegt?</li>
+<li>Nutzt der Test nur Daten, die zum jeweiligen Zeitpunkt tatsächlich verfügbar waren?</li>
+<li>Sind Gebühren und Slippage realistisch im Backtest berücksichtigt?</li>
+<li>Wurden nur wenige, nachvollziehbare Parameter verwendet, statt endlos zu optimieren?</li>
+<li>Gibt es genügend abgeschlossene Trades über verschiedene Marktphasen hinweg?</li>
+<li>Ist der maximale historische Rückgang für dich persönlich tragbar?</li>
+<li>Hast du den Ablauf vor dem Echtgeld-Start auf einem Paper-Konto geprüft?</li>
+</ol>
+<h2>Kurz zum Produkt</h2>
+<p>All Time High ist eine Windows-App mit Screener, Backtester und Bots. Backtests gehen derzeit für US-Aktien ab 2009. Gebühren und Slippage sind eingerechnet. Live-Ergebnisse weichen vom Backtest ab.</p>
+<div class="kasten"><h2>All Time High ansehen</h2><p>Screener, Backtester und Bots in einer Windows-App für Aktien.</p><a class="knopf" href="/">Zur Übersicht</a></div>
+<div class="hinweis"><p><b>Risikohinweis:</b> Der Handel mit Aktien ist mit erheblichen Risiken verbunden und kann bis zum Totalverlust des eingesetzten Kapitals führen. Backtests und vergangene Ergebnisse sind kein verlässlicher Hinweis auf künftige Ergebnisse. Keine Anlageberatung, keine Empfehlung zu einzelnen Aktien. All Time High ist ein Produkt der Kaspareit-Trading LLC.</p></div>
+
+
+</article>
+</main>
+<div class="fuss"><a href="/impressum/">Impressum</a> &nbsp;·&nbsp; <a href="/datenschutz/">Datenschutz</a> &nbsp;·&nbsp; <a href="/agb/">AGB</a> &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></div>
+</body>
+</html>
